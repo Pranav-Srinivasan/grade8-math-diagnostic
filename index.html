@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 8 Math Diagnostic | Nadi Learning</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128218;</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200;9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2B7A8E;
+      --primary-dark: #1E5F6F;
+      --primary-darker: #174B58;
+      --primary-light: #E6F2F5;
+      --primary-pale: #F0F7F9;
+      --bg: #F7F5F0;
+      --text: #1C2D33;
+      --text-muted: #6B7C84;
+      --text-faint: #9AABB3;
+      --accent: #D97706;
+      --accent-light: #FEF3C7;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Progress Bar ── */
+    .progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary-light);
+      z-index: 100;
+      transition: opacity 0.4s var(--ease);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 0 2px 2px 0;
+      transition: width 0.6s var(--ease-out), background 0.4s var(--ease);
+    }
+    body.welcome-active .progress { opacity: 0; }
+    body.on-dark .progress { background: rgba(255,255,255,0.15); }
+    body.on-dark .progress-fill { background: rgba(255,255,255,0.85); }
+
+    /* ── Indicator ── */
+    .indicator {
+      position: fixed;
+      top: 4px; left: 0; right: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.02em;
+      z-index: 90;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), color 0.4s var(--ease);
+    }
+    .indicator.hidden { opacity: 0; }
+    body.on-dark .indicator { color: rgba(255,255,255,0.5); }
+
+    /* ── Slides Container ── */
+    .slides {
+      position: fixed;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+      pointer-events: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      will-change: transform, opacity;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .slide.past {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    /* ── Welcome Screen ── */
+    .welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: var(--bg);
+    }
+    .welcome-logo {
+      width: 130px;
+      margin-bottom: 36px;
+      filter: drop-shadow(0 2px 8px rgba(43,122,142,0.12));
+    }
+    .welcome-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .welcome-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+    .welcome-title {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--primary-dark);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .welcome-subtitle {
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .welcome-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .pill {
+      padding: 6px 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .welcome-note {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+
+    /* ── Category Intro ── */
+    .chapter-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: linear-gradient(145deg, var(--primary-darker) 0%, var(--primary) 100%);
+      color: white;
+      overflow: hidden;
+    }
+    .chapter-bg-num {
+      font-family: var(--font-display);
+      font-size: 220px;
+      font-weight: 200;
+      opacity: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      color: white;
+      user-select: none;
+      transition: none;
+    }
+    .chapter-intro.active .chapter-bg-num {
+      animation: chapterNumIn 0.7s 0.15s var(--ease) forwards;
+    }
+    .chapter-intro-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      margin-bottom: 12px;
+    }
+    .chapter-intro.active .chapter-intro-label {
+      animation: fadeUpIn 0.5s 0.25s var(--ease) forwards;
+    }
+    .chapter-intro-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.2;
+      opacity: 0;
+      margin-bottom: 12px;
+    }
+    .chapter-intro.active .chapter-intro-title {
+      animation: fadeUpIn 0.5s 0.35s var(--ease) forwards;
+    }
+    .chapter-intro-desc {
+      font-size: 16px;
+      opacity: 0;
+      color: rgba(255,255,255,0.7);
+    }
+    .chapter-intro.active .chapter-intro-desc {
+      animation: fadeUpIn 0.5s 0.45s var(--ease) forwards;
+    }
+
+    @keyframes chapterNumIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+      to { opacity: 0.07; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Question Slides ── */
+    .question {
+      background: var(--bg);
+    }
+    .q-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 28px 110px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .q-chapter {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      padding: 5px 14px;
+      background: var(--primary-light);
+      border-radius: 12px;
+    }
+    .q-num {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-faint);
+    }
+    .q-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+    .q-image {
+      margin: 4px 0 28px;
+      text-align: center;
+    }
+    .q-image svg {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      background: white;
+      padding: 12px;
+    }
+    .q-body {
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .scenario {
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    .part {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 10px;
+      margin-bottom: 22px;
+    }
+    .part-label {
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.75;
+    }
+    .part p {
+      margin: 0;
+    }
+    .hint {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .single-question {
+      color: var(--text);
+    }
+
+    /* ── End Screen ── */
+    .end-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: var(--bg);
+    }
+    .end-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .end-badge svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .end-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .end-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 360px;
+      line-height: 1.6;
+    }
+    .end-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .end-grid-group {
+      text-align: center;
+    }
+    .end-grid-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+    .end-grid-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .end-grid-q {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .end-grid-q:hover {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1);
+    }
+    .end-grid-q:active {
+      transform: scale(0.95);
+    }
+    .end-logo {
+      width: 80px;
+      margin-top: 32px;
+      opacity: 0.35;
+    }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 28px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      background: linear-gradient(to bottom, transparent 0%, var(--bg) 45%);
+      transition: background 0.4s var(--ease);
+    }
+    body.on-dark .nav {
+      background: linear-gradient(to bottom, transparent 0%, var(--primary-darker) 45%);
+    }
+    .nav-btn {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:active { transform: scale(0.96); }
+
+    .nav-btn.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 16px rgba(43,122,142,0.25);
+    }
+    .nav-btn.primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 6px 20px rgba(43,122,142,0.35);
+      transform: translateY(-1px);
+    }
+    .nav-btn.primary:active {
+      transform: translateY(0) scale(0.97);
+    }
+    body.on-dark .nav-btn.primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    body.on-dark .nav-btn.primary:hover {
+      background: #f0f0f0;
+    }
+
+    .nav-btn.secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid #D0D5D8;
+    }
+    .nav-btn.secondary:hover {
+      background: white;
+      border-color: #B0B8BC;
+    }
+    body.on-dark .nav-btn.secondary {
+      color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.3);
+    }
+    body.on-dark .nav-btn.secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .nav-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav.centered {
+      justify-content: center;
+    }
+    .nav.centered .nav-btn.hidden {
+      display: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .welcome-title { font-size: 32px; }
+      .welcome-subtitle { font-size: 17px; }
+      .chapter-intro-title { font-size: 32px; }
+      .chapter-bg-num { font-size: 160px; }
+      .q-content { padding: 52px 20px 110px; }
+      .q-title { font-size: 24px; }
+      .q-image svg { max-height: 240px; }
+      .end-grid { gap: 16px; }
+      .end-grid-q { width: 34px; height: 34px; font-size: 12px; }
+      .nav-btn { padding: 12px 24px; font-size: 14px; }
+      .pill { font-size: 12px; padding: 5px 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .welcome-title { font-size: 28px; }
+      .q-title { font-size: 22px; }
+      .chapter-intro-title { font-size: 28px; }
+      .chapter-bg-num { font-size: 120px; }
+    }
+
+    /* ── Accessibility ── */
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: opacity 0.2s ease; transform: none !important; }
+      .slide.past { transform: none !important; }
+      .chapter-intro.active .chapter-bg-num,
+      .chapter-intro.active .chapter-intro-label,
+      .chapter-intro.active .chapter-intro-title,
+      .chapter-intro.active .chapter-intro-desc {
+        animation: none;
+        opacity: 1;
+      }
+      .chapter-bg-num { opacity: 0.07 !important; transform: translate(-50%, -50%) !important; }
+    }
+
+    .nav-btn:focus-visible, .end-grid-q:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    /* Scrollbar styling */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+    .slide::-webkit-scrollbar-thumb { background: #CDD3D6; border-radius: 3px; }
+    .slide::-webkit-scrollbar-thumb:hover { background: #B0B8BC; }
+  </style>
+</head>
+<body class="welcome-active">
+
+  <!-- Progress Bar -->
+  <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Indicator -->
+  <div class="indicator hidden" id="indicator"></div>
+
+  <!-- ═══════════════════ SLIDES ═══════════════════ -->
+  <main class="slides" id="slides">
+
+    <!-- ── Slide 0: Welcome ── -->
+    <div class="slide welcome active" data-type="welcome">
+      <div class="welcome-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 32V12L20 6l12 6v20" stroke="#2B7A8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 32h24" stroke="#2B7A8E" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="18" r="4" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M14 28h12M16 24h8" stroke="#2B7A8E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="welcome-title">Grade 8 Mathematics</h1>
+      <p class="welcome-subtitle">Diagnostic Assessment</p>
+      <div class="welcome-divider"></div>
+      <div class="chapter-pills">
+        <span class="pill">Numbers &amp; Algebra</span>
+        <span class="pill">Geometry</span>
+        <span class="pill">Fractions &amp; Decimals</span>
+      </div>
+      <p class="welcome-note">9 scenario-based questions across 3 categories.<br>Take your time &mdash; this isn't a speed test.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ── CATEGORY 1: NUMBERS & ALGEBRA             ── -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <!-- ── Slide 1: Category 1 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">1</div>
+      <span class="chapter-intro-label">Category 1</span>
+      <h2 class="chapter-intro-title">Numbers &amp; Algebra</h2>
+      <p class="chapter-intro-desc">Integers, large numbers, equations &mdash; in everyday situations</p>
+    </section>
+
+    <!-- ── Slide 2: Q1 — The Auto-Rickshaw Fare ── -->
+    <article class="slide question" data-type="question" data-q="1" data-cat="Numbers & Algebra">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Equations &amp; Integers</span>
+          <span class="q-num">Question 1 of 9</span>
+        </div>
+        <h2 class="q-title">The Auto-Rickshaw Fare</h2>
+        <div class="q-body">
+          <p class="scenario">After school, you take an auto-rickshaw home. The fare works like this: <strong>&#8377;30 flat for the first 2 kilometres</strong>, and then <strong>&#8377;12 for every additional kilometre</strong> after that.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 400 140" width="400" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="140" rx="12" fill="#1C2D33"/>
+              <rect x="16" y="16" width="368" height="108" rx="8" fill="#0f1c22" stroke="#2B7A8E" stroke-width="1"/>
+              <text x="32" y="48" fill="#9AABB3" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="0.1em">AUTO METER</text>
+              <text x="32" y="92" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="42" font-weight="700">&#8377;102</text>
+              <text x="200" y="92" fill="#9AABB3" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14">.00</text>
+              <line x1="252" y1="30" x2="252" y2="110" stroke="#2B7A8E" stroke-width="1" stroke-dasharray="2 4"/>
+              <text x="268" y="52" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="500">BASE</text>
+              <text x="268" y="70" fill="#E6F2F5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600">&#8377;30 / 2km</text>
+              <text x="268" y="92" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="500">PER KM</text>
+              <text x="268" y="110" fill="#E6F2F5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600">&#8377;12</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>You paid <strong>&#8377;102</strong> for your ride. Set up an equation and find the total distance you travelled.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>Your friend took a different auto from the same school and paid <strong>&#8377;54</strong>. Who travelled further, and by how many kilometres?</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 3: Q2 — The YouTube Milestone ── -->
+    <article class="slide question" data-type="question" data-q="2" data-cat="Numbers & Algebra">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Large Numbers &amp; Estimation</span>
+          <span class="q-num">Question 2 of 9</span>
+        </div>
+        <h2 class="q-title">The YouTube Milestone</h2>
+        <div class="q-body">
+          <p class="scenario">Your favourite Indian gaming YouTuber just posted a celebration video &mdash; their channel has crossed <strong>2.4 Million subscribers!</strong></p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 400 120" width="400" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="120" rx="12" fill="white"/>
+              <!-- Play button -->
+              <rect x="24" y="28" width="64" height="64" rx="8" fill="#FF0000"/>
+              <polygon points="48,46 48,78 72,62" fill="white"/>
+              <!-- Channel info -->
+              <text x="104" y="50" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">ProGamer_India</text>
+              <text x="104" y="72" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">2.4M subscribers</text>
+              <text x="104" y="92" fill="#9AABB3" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12">842 videos &bull; Joined 2019</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>The YouTuber's grandmother wants to know the number in lakhs. Convert <strong>2.4 Million</strong> to the Indian system.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>The channel is currently gaining about <strong>15,000 new subscribers every day</strong>. Estimate how many days it will take to reach <strong>30 lakh</strong> subscribers. Show your reasoning &mdash; you don't need an exact answer.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 4: Q3 — The Quiz Competition ── -->
+    <article class="slide question" data-type="question" data-q="3" data-cat="Numbers & Algebra">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Integers &amp; Algebra</span>
+          <span class="q-num">Question 3 of 9</span>
+        </div>
+        <h2 class="q-title">The Quiz Competition</h2>
+        <div class="q-body">
+          <p class="scenario">Your school is hosting a Quiz Olympiad. The scoring works like this: <strong>+4</strong> for every correct answer, <strong>&minus;1</strong> for every wrong answer, and <strong>0</strong> for skipped questions. There are <strong>25 questions</strong> in total.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 400 160" width="400" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="160" rx="12" fill="white"/>
+              <text x="200" y="28" fill="#9AABB3" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0.1em">QUIZ OLYMPIAD &mdash; SCORECARD</text>
+              <line x1="40" y1="38" x2="360" y2="38" stroke="#E6F2F5" stroke-width="1"/>
+              <text x="40" y="64" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="18" font-weight="700">Rohan</text>
+              <!-- Correct -->
+              <rect x="40" y="80" width="120" height="36" rx="8" fill="#ECFDF5"/>
+              <text x="100" y="104" fill="#059669" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">&#10003; 14 correct</text>
+              <!-- Wrong -->
+              <rect x="172" y="80" width="100" height="36" rx="8" fill="#FEF2F2"/>
+              <text x="222" y="104" fill="#DC2626" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">&#10007; 8 wrong</text>
+              <!-- Skipped -->
+              <rect x="284" y="80" width="100" height="36" rx="8" fill="#F5F5F4"/>
+              <text x="334" y="104" fill="#78716C" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">&ndash; 3 skipped</text>
+              <!-- Score -->
+              <line x1="40" y1="128" x2="360" y2="128" stroke="#E6F2F5" stroke-width="1"/>
+              <text x="40" y="150" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Total Score:</text>
+              <text x="360" y="150" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="end">?</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>Calculate Rohan's total score using integer operations.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>Priya wants to beat Rohan's score without getting a single question wrong. What is the <strong>minimum number of questions</strong> she needs to answer correctly? Set up an equation or inequality to figure this out.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ── CATEGORY 2: GEOMETRY                      ── -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <!-- ── Slide 5: Category 2 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">2</div>
+      <span class="chapter-intro-label">Category 2</span>
+      <h2 class="chapter-intro-title">Geometry</h2>
+      <p class="chapter-intro-desc">Lines, angles, and triangles &mdash; shapes hidden in real life</p>
+    </section>
+
+    <!-- ── Slide 6: Q4 — The Kite Festival ── -->
+    <article class="slide question" data-type="question" data-q="4" data-cat="Geometry">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Angles &amp; Parallel Lines</span>
+          <span class="q-num">Question 4 of 9</span>
+        </div>
+        <h2 class="q-title">The Kite Festival</h2>
+        <div class="q-body">
+          <p class="scenario">During Makar Sankranti, you're on your terrace flying kites. You notice two kite strings crossing each other in the sky, forming an X shape.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 420 280" width="420" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="420" height="280" rx="12" fill="white"/>
+              <!-- String 1: upper-left to lower-right at 32.5° -->
+              <line x1="62" y1="46" x2="358" y2="234" stroke="#2B7A8E" stroke-width="2.5"/>
+              <text x="50" y="38" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600">String 1</text>
+              <!-- String 2: lower-left to upper-right at 32.5° -->
+              <line x1="62" y1="234" x2="358" y2="46" stroke="#2B7A8E" stroke-width="2.5"/>
+              <text x="350" y="38" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600">String 2</text>
+              <!-- Intersection point O -->
+              <circle cx="210" cy="140" r="4" fill="#1C2D33"/>
+              <text x="218" y="148" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700">O</text>
+              <!-- Angle arcs (r=40): proper pie wedges -->
+              <!-- 65° (top): from Ray D (upper-left) clockwise to Ray A (upper-right) -->
+              <path d="M 210,140 L 176,118 A 40,40 0 0,1 244,118 Z" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.5"/>
+              <text x="210" y="98" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">65°</text>
+              <!-- a (right, 115°): from Ray A clockwise to Ray B -->
+              <path d="M 210,140 L 244,118 A 40,40 0 0,1 244,162 Z" fill="#2B7A8E" fill-opacity="0.1" stroke="#2B7A8E" stroke-width="1"/>
+              <text x="262" y="144" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">a</text>
+              <!-- b (bottom, 65°): from Ray B clockwise to Ray C -->
+              <path d="M 210,140 L 244,162 A 40,40 0 0,1 176,162 Z" fill="#2B7A8E" fill-opacity="0.1" stroke="#2B7A8E" stroke-width="1"/>
+              <text x="210" y="190" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">b</text>
+              <!-- c (left, 115°): from Ray C clockwise to Ray D -->
+              <path d="M 210,140 L 176,162 A 40,40 0 0,1 176,118 Z" fill="#2B7A8E" fill-opacity="0.1" stroke="#2B7A8E" stroke-width="1"/>
+              <text x="152" y="144" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">c</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>Find angles <strong>a</strong>, <strong>b</strong>, and <strong>c</strong>. Name the geometric properties you used.</p>
+          </div>
+
+          <p class="scenario" style="margin-top: 8px;">Now, a <strong>third string</strong> appears, running parallel to String 1. String 2 cuts across both.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 420 280" width="420" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="420" height="280" rx="12" fill="white"/>
+              <!-- String 1 (horizontal) -->
+              <line x1="40" y1="80" x2="380" y2="80" stroke="#2B7A8E" stroke-width="2.5"/>
+              <text x="42" y="72" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600">String 1</text>
+              <!-- Parallel arrows on String 1 -->
+              <polygon points="230,74 240,80 230,86" fill="#2B7A8E"/>
+              <polygon points="248,74 258,80 248,86" fill="#2B7A8E"/>
+              <!-- String 3 (horizontal, parallel) -->
+              <line x1="40" y1="200" x2="380" y2="200" stroke="#2B7A8E" stroke-width="2.5"/>
+              <text x="42" y="224" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600">String 3</text>
+              <!-- Parallel arrows on String 3 -->
+              <polygon points="270,194 280,200 270,206" fill="#2B7A8E"/>
+              <polygon points="288,194 298,200 288,206" fill="#2B7A8E"/>
+              <!-- String 2 (transversal): 55° to horizontal, from upper-right to lower-left -->
+              <line x1="257" y1="0" x2="82" y2="249" stroke="#D97706" stroke-width="2"/>
+              <text x="259" y="18" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600">String 2</text>
+              <!-- P1 intersection at (200, 80) -->
+              <circle cx="200" cy="80" r="3.5" fill="#1C2D33"/>
+              <!-- P2 intersection at (116, 200) -->
+              <circle cx="116" cy="200" r="3.5" fill="#1C2D33"/>
+              <!-- 55° angle at P1: between rightward String 1 and transversal going upper-right -->
+              <!-- Arc r=30: start (230,80) on rightward String 1, end (217,55) on transversal up-right -->
+              <!-- P1 + 30*(cos55°, -sin55°) = (200+17.2, 80-24.6) = (217, 55) -->
+              <path d="M 200,80 L 230,80 A 30,30 0 0,0 217,55 Z" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.5"/>
+              <text x="224" y="60" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">55°</text>
+              <!-- q at P2: between rightward String 3 and transversal going upper-right = 55° (corresponding) -->
+              <!-- Arc r=30: start (146,200) on rightward String 3, end (133,175) on transversal up-right -->
+              <!-- P2 + 30*(0.5736, -0.8192) = (116+17.2, 200-24.6) = (133, 175) -->
+              <path d="M 116,200 L 146,200 A 30,30 0 0,0 133,175 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="146" y="180" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">q</text>
+              <!-- p at P2: between transversal going down-left and rightward String 3 = 125° (co-interior) -->
+              <!-- Arc r=30: start (99,225) on transversal down-left, end (146,200) on rightward String 3 -->
+              <!-- P2 + 30*(-0.5736, 0.8192) = (116-17.2, 200+24.6) = (99, 225) -->
+              <path d="M 116,200 L 99,225 A 30,30 0 0,0 146,200 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="126" y="218" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">p</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>Find angles <strong>p</strong> and <strong>q</strong>. Which angle relationships did you use &mdash; alternate, corresponding, or co-interior?</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 7: Q5 — The Apartment Floor Plan ── -->
+    <article class="slide question" data-type="question" data-q="5" data-cat="Geometry">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Triangles &amp; Congruence</span>
+          <span class="q-num">Question 5 of 9</span>
+        </div>
+        <h2 class="q-title">The Apartment Floor Plan</h2>
+        <div class="q-body">
+          <p class="scenario">An architect is designing a studio apartment. A diagonal partition wall divides a rectangular room into two triangular sections.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 420 300" width="420" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="420" height="300" rx="12" fill="white"/>
+              <!-- Room rectangle -->
+              <rect x="60" y="50" width="300" height="200" fill="none" stroke="#2B7A8E" stroke-width="2.5"/>
+              <!-- Diagonal -->
+              <line x1="60" y1="50" x2="360" y2="250" stroke="#D97706" stroke-width="2" stroke-dasharray="8 4"/>
+              <!-- Labels -->
+              <text x="48" y="44" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">A</text>
+              <text x="366" y="44" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">B</text>
+              <text x="366" y="268" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">C</text>
+              <text x="48" y="268" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">D</text>
+              <!-- Right angle markers -->
+              <polyline points="76,50 76,66 60,66" fill="none" stroke="#1C2D33" stroke-width="1.5"/>
+              <polyline points="344,50 344,66 360,66" fill="none" stroke="#1C2D33" stroke-width="1.5"/>
+              <polyline points="344,250 344,234 360,234" fill="none" stroke="#1C2D33" stroke-width="1.5"/>
+              <polyline points="76,250 76,234 60,234" fill="none" stroke="#1C2D33" stroke-width="1.5"/>
+              <!-- Dimensions -->
+              <text x="210" y="38" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">4 m</text>
+              <text x="376" y="155" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600">3 m</text>
+              <!-- Triangle labels -->
+              <text x="240" y="120" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" fill-opacity="0.6">&#9651;ABC</text>
+              <text x="120" y="210" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" fill-opacity="0.6">&#9651;ACD</text>
+              <!-- Partition label -->
+              <text x="225" y="168" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="500" transform="rotate(33.69, 225, 168)">partition wall</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>Are the two triangular sections (<strong>&#9651;ABC</strong> and <strong>&#9651;ACD</strong>) congruent? If yes, state which congruence rule applies and why.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>The architect wants to add a triangular shelf in the corner using three metal rods of lengths <strong>8 cm, 5 cm, and 14 cm</strong>. Can these form a triangle? Explain using a specific property.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 8: Q6 — The Metro Network ── -->
+    <article class="slide question" data-type="question" data-q="6" data-cat="Geometry">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Transversals &amp; Angle Sum</span>
+          <span class="q-num">Question 6 of 9</span>
+        </div>
+        <h2 class="q-title">The Metro Network</h2>
+        <div class="q-body">
+          <p class="scenario">You're looking at a simplified metro map. Two parallel tracks &mdash; the <strong>Blue Line</strong> and the <strong>Yellow Line</strong> &mdash; are connected by a diagonal interchange corridor.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 440 260" width="440" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="440" height="260" rx="12" fill="white"/>
+              <!-- Blue Line -->
+              <line x1="30" y1="70" x2="410" y2="70" stroke="#2563EB" stroke-width="3"/>
+              <rect x="30" y="50" width="80" height="20" rx="4" fill="#2563EB"/>
+              <text x="40" y="64" fill="white" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="700">BLUE LINE</text>
+              <!-- Parallel arrows -->
+              <polygon points="270,64 280,70 270,76" fill="#2563EB"/>
+              <polygon points="288,64 298,70 288,76" fill="#2563EB"/>
+              <!-- Yellow Line -->
+              <line x1="30" y1="190" x2="410" y2="190" stroke="#D97706" stroke-width="3"/>
+              <rect x="30" y="194" width="96" height="20" rx="4" fill="#D97706"/>
+              <text x="36" y="208" fill="white" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="700">YELLOW LINE</text>
+              <!-- Parallel arrows -->
+              <polygon points="310,184 320,190 310,196" fill="#D97706"/>
+              <polygon points="328,184 338,190 328,196" fill="#D97706"/>
+              <!-- Corridor (transversal) at 55° to horizontal, from upper-left to lower-right -->
+              <line x1="129" y1="0" x2="299" y2="231" stroke="#1C2D33" stroke-width="2.5"/>
+              <text x="302" y="238" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600">Corridor</text>
+              <!-- P1 intersection on Blue Line at (186, 70) -->
+              <circle cx="186" cy="70" r="5" fill="white" stroke="#1C2D33" stroke-width="2"/>
+              <!-- P2 intersection on Yellow Line at (270, 190) -->
+              <circle cx="270" cy="190" r="5" fill="white" stroke="#1C2D33" stroke-width="2"/>
+              <!-- 125° at P1: between leftward Blue Line and corridor going down-right -->
+              <!-- Arc r=35: start (151,70) on leftward Blue, end (206,99) on corridor down-right -->
+              <!-- P1 + 35*(cos55°, sin55°) = (186+20.1, 70+28.7) = (206, 99) -->
+              <path d="M 186,70 L 151,70 A 35,35 0 0,0 206,99 Z" fill="#DC2626" fill-opacity="0.12" stroke="#DC2626" stroke-width="1.5"/>
+              <text x="166" y="96" fill="#DC2626" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">125°</text>
+              <!-- x at P2: between up-left corridor and leftward Yellow Line = 55° -->
+              <!-- Arc r=30: start (253,165) on corridor up-left, end (240,190) on leftward Yellow -->
+              <path d="M 270,190 L 253,165 A 30,30 0 0,0 240,190 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="244" y="180" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">x</text>
+              <!-- y at P2: between rightward Yellow Line and up-left corridor = 125° -->
+              <!-- Arc r=30: start (300,190) on rightward Yellow, end (253,165) on corridor up-left -->
+              <path d="M 270,190 L 300,190 A 30,30 0 0,0 253,165 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="284" y="174" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700">y</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>Find angles <strong>x</strong> and <strong>y</strong>. State which angle relationships (alternate interior, corresponding, or co-interior) you used for each.</p>
+          </div>
+
+          <p class="scenario" style="margin-top: 8px;">At another part of the network, three metro lines meet at a <strong>triangular junction</strong>:</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 380 200" width="380" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="380" height="200" rx="12" fill="white"/>
+              <!-- Triangle -->
+              <polygon points="190,30 50,170 330,170" fill="none" stroke="#2B7A8E" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Station dots at vertices -->
+              <circle cx="190" cy="30" r="6" fill="white" stroke="#2B7A8E" stroke-width="2"/>
+              <circle cx="50" cy="170" r="6" fill="white" stroke="#2B7A8E" stroke-width="2"/>
+              <circle cx="330" cy="170" r="6" fill="white" stroke="#2B7A8E" stroke-width="2"/>
+              <!-- Angle arc at top (A): 55° -->
+              <!-- AB direction: (-0.707, 0.707), AC direction: (0.707, 0.707) -->
+              <!-- Start on AB: A + 28*(-0.707, 0.707) = (170, 50) -->
+              <!-- End on AC: A + 28*(0.707, 0.707) = (210, 50) -->
+              <path d="M 190,30 L 170,50 A 28,28 0 0,1 210,50 Z" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.5"/>
+              <text x="190" y="68" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">55°</text>
+              <!-- Angle arc at bottom-left (B): 2x° -->
+              <!-- BC direction: (1, 0), BA direction: (0.707, -0.707) -->
+              <!-- Start on BC: B + 28*(1, 0) = (78, 170) -->
+              <!-- End on BA: B + 28*(0.707, -0.707) = (70, 150) -->
+              <path d="M 50,170 L 78,170 A 28,28 0 0,0 70,150 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="80" y="152" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">2x°</text>
+              <!-- Angle arc at bottom-right (C): 3x° -->
+              <!-- CA direction: (-0.707, -0.707), CB direction: (-1, 0) -->
+              <!-- Start on CA: C + 28*(-0.707, -0.707) = (310, 150) -->
+              <!-- End on CB: C + 28*(-1, 0) = (302, 170) -->
+              <path d="M 330,170 L 310,150 A 28,28 0 0,1 302,170 Z" fill="#2B7A8E" fill-opacity="0.15" stroke="#2B7A8E" stroke-width="1.5"/>
+              <text x="296" y="156" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">3x°</text>
+              <!-- Line labels -->
+              <text x="105" y="94" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="500" transform="rotate(-45, 105, 94)">Green Line</text>
+              <text x="270" y="94" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="500" transform="rotate(45, 270, 94)">Red Line</text>
+              <text x="190" y="188" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="500" text-anchor="middle">Purple Line</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>Find the value of x and all three angles of the junction.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ── CATEGORY 3: FRACTIONS & DECIMALS          ── -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <!-- ── Slide 9: Category 3 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">3</div>
+      <span class="chapter-intro-label">Category 3</span>
+      <h2 class="chapter-intro-title">Fractions &amp; Decimals</h2>
+      <p class="chapter-intro-desc">Splitting, sharing, and calculating &mdash; with real money and distances</p>
+    </section>
+
+    <!-- ── Slide 10: Q7 — The Rajdhani Express ── -->
+    <article class="slide question" data-type="question" data-q="7" data-cat="Fractions & Decimals">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Fraction Operations</span>
+          <span class="q-num">Question 7 of 9</span>
+        </div>
+        <h2 class="q-title">The Rajdhani Express</h2>
+        <div class="q-body">
+          <p class="scenario">The Rajdhani Express is on its way from Delhi to Mumbai &mdash; a total distance of <strong>1,384 km</strong>. It has already covered <strong>&#8532;</strong> of the journey. Of the remaining distance, <strong>&frac14;</strong> passes through the Western Ghats.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 440 130" width="440" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="440" height="130" rx="12" fill="white"/>
+              <!-- Track line -->
+              <line x1="40" y1="60" x2="400" y2="60" stroke="#E6F2F5" stroke-width="6" stroke-linecap="round"/>
+              <!-- Covered portion (2/3) -->
+              <line x1="40" y1="60" x2="280" y2="60" stroke="#2B7A8E" stroke-width="6" stroke-linecap="round"/>
+              <!-- Ghats portion (1/4 of remaining 1/3) -->
+              <line x1="280" y1="60" x2="310" y2="60" stroke="#D97706" stroke-width="6"/>
+              <!-- Remaining after ghats -->
+              <line x1="310" y1="60" x2="400" y2="60" stroke="#E6F2F5" stroke-width="6" stroke-linecap="round"/>
+              <!-- Station dots -->
+              <circle cx="40" cy="60" r="8" fill="#2B7A8E" stroke="white" stroke-width="2"/>
+              <circle cx="400" cy="60" r="8" fill="white" stroke="#2B7A8E" stroke-width="2"/>
+              <!-- Train arrow pointing right (toward Mumbai) -->
+              <polygon points="284,60 274,52 274,68" fill="#1C2D33"/>
+              <rect x="260" y="55" width="16" height="10" rx="2" fill="#1C2D33"/>
+              <!-- Labels -->
+              <text x="40" y="94" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700">Delhi</text>
+              <text x="400" y="94" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">Mumbai</text>
+              <text x="160" y="44" fill="#2B7A8E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">&#8532; covered</text>
+              <text x="295" y="44" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Ghats</text>
+              <!-- Total distance -->
+              <text x="220" y="118" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" text-anchor="middle">Total: 1,384 km</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>What fraction of the <strong>total journey</strong> is through the Western Ghats? Show your working step by step.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>How many kilometres is the Ghats section? And how many kilometres are still left after the Ghats section ends?</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 11: Q8 — The Petrol Pump ── -->
+    <article class="slide question" data-type="question" data-q="8" data-cat="Fractions & Decimals">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Decimal Operations</span>
+          <span class="q-num">Question 8 of 9</span>
+        </div>
+        <h2 class="q-title">The Petrol Pump</h2>
+        <div class="q-body">
+          <p class="scenario">You're at a petrol pump with your parent. The digital meter shows the bike has been filled with <strong>12.76 litres</strong> of petrol, priced at <strong>&#8377;105.50 per litre</strong>.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 400 170" width="400" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="170" rx="12" fill="#1C2D33"/>
+              <!-- Display panel -->
+              <rect x="20" y="16" width="170" height="138" rx="8" fill="#0a1419" stroke="#2B7A8E" stroke-width="1"/>
+              <text x="36" y="42" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">VOLUME</text>
+              <text x="36" y="78" fill="#4ADE80" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="36" font-weight="700">12.76</text>
+              <text x="155" y="78" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14">L</text>
+              <line x1="36" y1="92" x2="174" y2="92" stroke="#2B7A8E" stroke-width="0.5" stroke-opacity="0.3"/>
+              <text x="36" y="112" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">RATE</text>
+              <text x="36" y="140" fill="#4ADE80" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="24" font-weight="700">&#8377;105.50</text>
+              <text x="153" y="140" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11">/L</text>
+              <!-- Amount panel -->
+              <rect x="210" y="16" width="170" height="138" rx="8" fill="#0a1419" stroke="#D97706" stroke-width="1"/>
+              <text x="226" y="42" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">TOTAL AMOUNT</text>
+              <text x="295" y="100" fill="#D97706" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="48" font-weight="700" text-anchor="middle">?</text>
+              <text x="295" y="140" fill="#6B7C84" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" text-anchor="middle">Calculate below</text>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>First, <strong>estimate</strong> the total bill by rounding both numbers sensibly. Then <strong>calculate the exact amount</strong>.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>On the way back, your uncle fills up his car at the same pump. His bill comes to <strong>&#8377;2,563.40</strong>. Three people in the car decide to split it equally. What does each person pay? Express your answer in rupees and paise.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 12: Q9 — The Swiggy Order ── -->
+    <article class="slide question" data-type="question" data-q="9" data-cat="Fractions & Decimals">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Fractions &amp; Decimals Combined</span>
+          <span class="q-num">Question 9 of 9</span>
+        </div>
+        <h2 class="q-title">The Swiggy Order</h2>
+        <div class="q-body">
+          <p class="scenario">After a long study session, three friends &mdash; <strong>Arjun</strong>, <strong>Meera</strong>, and <strong>Kavi</strong> &mdash; order food on Swiggy. The total bill comes to <strong>&#8377;847.50</strong>. They decide to split based on how much each person ate: Arjun had <strong>&#8540;</strong> of the food, Meera had <strong>&#8531;</strong>, and Kavi had the rest.</p>
+
+          <div class="q-image">
+            <svg viewBox="0 0 400 110" width="400" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="110" rx="12" fill="white"/>
+              <!-- Bar representation -->
+              <rect x="30" y="24" width="340" height="36" rx="6" fill="#E6F2F5"/>
+              <!-- Arjun's share: 3/8 = 37.5% of 340 = 127.5 -->
+              <rect x="30" y="24" width="128" height="36" rx="6" fill="#2B7A8E"/>
+              <text x="94" y="47" fill="white" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Arjun &#8540;</text>
+              <!-- Meera's share: 1/3 = 33.3% of 340 = 113.3 -->
+              <rect x="158" y="24" width="113" height="36" fill="#D97706"/>
+              <text x="215" y="47" fill="white" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Meera &#8531;</text>
+              <!-- Kavi's share: remaining -->
+              <rect x="271" y="24" width="99" height="36" rx="0 6 6 0" fill="#9AABB3"/>
+              <text x="320" y="47" fill="white" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Kavi ?</text>
+              <!-- Total -->
+              <text x="200" y="86" fill="#1C2D33" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Total: &#8377;847.50</text>
+              <line x1="30" y1="94" x2="370" y2="94" stroke="#E6F2F5" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>What fraction of the food did Kavi eat? Show how you figured this out.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>Calculate the exact amount each person must pay in rupees and paise.</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(c)</span>
+            <p>Quick check: Do the three shares add up to &#8377;847.50? If not, who should pay the extra paise and why?</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 13: End Screen ── -->
+    <div class="slide end-screen" data-type="end">
+      <div class="end-badge">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2 class="end-title">Diagnostic Complete</h2>
+      <p class="end-subtitle">Great work thinking through all the questions. Take a moment to review any you'd like to revisit.</p>
+      <div class="end-grid">
+        <div class="end-grid-group">
+          <span class="end-grid-label">Numbers &amp; Algebra</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="2" aria-label="Go to Question 1">1</button>
+            <button class="end-grid-q" data-target="3" aria-label="Go to Question 2">2</button>
+            <button class="end-grid-q" data-target="4" aria-label="Go to Question 3">3</button>
+          </div>
+        </div>
+        <div class="end-grid-group">
+          <span class="end-grid-label">Geometry</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="6" aria-label="Go to Question 4">4</button>
+            <button class="end-grid-q" data-target="7" aria-label="Go to Question 5">5</button>
+            <button class="end-grid-q" data-target="8" aria-label="Go to Question 6">6</button>
+          </div>
+        </div>
+        <div class="end-grid-group">
+          <span class="end-grid-label">Fractions &amp; Decimals</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="10" aria-label="Go to Question 7">7</button>
+            <button class="end-grid-q" data-target="11" aria-label="Go to Question 8">8</button>
+            <button class="end-grid-q" data-target="12" aria-label="Go to Question 9">9</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <nav class="nav" id="nav">
+    <button class="nav-btn secondary hidden" id="btnBack" aria-label="Previous">&#8592; Back</button>
+    <button class="nav-btn primary" id="btnNext" aria-label="Next">Begin &#8594;</button>
+  </nav>
+
+  <!-- ═══════════════════ SCRIPT ═══════════════════ -->
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.slide');
+      const progressFill = document.getElementById('progressFill');
+      const progressBar = document.getElementById('progressBar');
+      const indicator = document.getElementById('indicator');
+      const btnBack = document.getElementById('btnBack');
+      const btnNext = document.getElementById('btnNext');
+      const nav = document.getElementById('nav');
+
+      let current = 0;
+      let transitioning = false;
+      const TRANSITION_MS = 500;
+      const TOTAL = slides.length;
+      const TOTAL_QUESTIONS = 9;
+
+      function goTo(index) {
+        if (transitioning || index < 0 || index >= TOTAL || index === current) return;
+        transitioning = true;
+
+        slides.forEach(function(s, i) {
+          s.classList.remove('active', 'past');
+          if (i < index) s.classList.add('past');
+          else if (i === index) s.classList.add('active');
+        });
+
+        slides[index].scrollTop = 0;
+        current = index;
+        updateUI();
+
+        setTimeout(function() { transitioning = false; }, TRANSITION_MS);
+      }
+
+      function next() {
+        if (current < TOTAL - 1) goTo(current + 1);
+      }
+
+      function back() {
+        if (current > 0) goTo(current - 1);
+      }
+
+      function updateUI() {
+        var slide = slides[current];
+        var type = slide.dataset.type;
+
+        // Progress bar
+        var pct = current === 0 ? 0 : (current / (TOTAL - 1)) * 100;
+        progressFill.style.width = pct + '%';
+        progressBar.setAttribute('aria-valuenow', Math.round(pct));
+
+        // Body classes
+        document.body.classList.toggle('welcome-active', type === 'welcome');
+        document.body.classList.toggle('on-dark', type === 'chapter');
+
+        // Indicator
+        if (type === 'question') {
+          indicator.classList.remove('hidden');
+          indicator.textContent = 'Question ' + slide.dataset.q + ' of ' + TOTAL_QUESTIONS;
+        } else {
+          indicator.classList.add('hidden');
+        }
+
+        // Navigation buttons
+        var isLast = current === TOTAL - 2;
+        if (type === 'welcome') {
+          btnBack.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.innerHTML = 'Begin &#8594;';
+          nav.classList.add('centered');
+        } else if (type === 'end') {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.add('hidden');
+          nav.classList.add('centered');
+        } else if (type === 'chapter') {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.innerHTML = 'Continue &#8594;';
+          nav.classList.remove('centered');
+        } else {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.remove('hidden');
+          nav.classList.remove('centered');
+          if (isLast) {
+            btnNext.innerHTML = 'Finish &#10003;';
+          } else {
+            btnNext.innerHTML = 'Next &#8594;';
+          }
+        }
+      }
+
+      btnNext.addEventListener('click', next);
+      btnBack.addEventListener('click', back);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === 'Enter') next();
+        else if (e.key === 'ArrowLeft') back();
+      });
+
+      // Touch/swipe support
+      var touchStartX = 0;
+      var touchStartY = 0;
+      document.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      document.addEventListener('touchend', function(e) {
+        var dx = touchStartX - e.changedTouches[0].screenX;
+        var dy = touchStartY - e.changedTouches[0].screenY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx > 0) next();
+          else back();
+        }
+      }, { passive: true });
+
+      // End screen grid: jump to any slide
+      document.querySelectorAll('.end-grid-q').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          goTo(parseInt(this.dataset.target));
+        });
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
